@@ -45,12 +45,16 @@ pipeline {
         stage('Django Quality Checks') {
             steps {
                 withCredentials([
-                    usernamePassword(
-                        credentialsId: 'complaint-db-password',
-                        usernameVariable: 'DB_USERNAME',
-                        passwordVariable: 'DB_PASSWORD'
-                    )
-                ]) {
+    usernamePassword(
+        credentialsId: 'complaint-db-password',
+        usernameVariable: 'DB_USERNAME',
+        passwordVariable: 'DB_PASSWORD'
+    ),
+    string(
+        credentialsId: 'django-secret-key',
+        variable: 'DJANGO_SECRET_KEY'
+    )
+]) {
                     sh '''
                         .venv/bin/python project4/manage.py check
                         .venv/bin/python project4/manage.py makemigrations --check --dry-run
