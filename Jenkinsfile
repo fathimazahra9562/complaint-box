@@ -1,3 +1,4 @@
+ubuntu@ip-172-31-14-75:~/devsecops/project4$ cat Jenkinsfile
 pipeline {
     agent any
 
@@ -56,6 +57,7 @@ pipeline {
     )
 ]) {
                     sh '''
+                        printf '%s' "$DB_PASSWORD" | sha256sum
                         .venv/bin/python project4/manage.py check
                         .venv/bin/python project4/manage.py makemigrations --check --dry-run
                         .venv/bin/python project4/manage.py test project4
@@ -74,3 +76,5 @@ pipeline {
         }
     }
 }
+ubuntu@ip-172-31-14-75:~/devsecops/project4$
+
