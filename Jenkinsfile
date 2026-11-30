@@ -75,5 +75,3 @@ pipeline {
         }
     }
 }
-ubuntu@ip-172-31-14-75:~/devsecops/project4$
-
